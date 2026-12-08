@@ -23,6 +23,7 @@ config:
     enabled: true
     adminUsers:
       - JohanAOstbye
+    only: true
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
