@@ -2,7 +2,7 @@
 # so haos_version is only the install image.
 locals {
   proxmox_node = "pve-hp-01"
-  haos_version = "18.5"
+  haos_version = "18.4" # 18.5 has no OVA assets
   haos_image   = "${path.root}/.cache/haos_ova-${local.haos_version}.qcow2"
 }
 
