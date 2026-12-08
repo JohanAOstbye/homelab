@@ -26,6 +26,8 @@ module "halvnais" {
     kubernetes_version = "1.37.1"
     talos_version      = "v1.14.7"
     cni                = "cilium"
+    # Platform on control-plane nodes, apps only on workers (halvnais.io/pool labels + worker taint).
+    split_workloads = true
     proxmox = {
       endpoint = "https://10.0.0.10:8006/"
     }
