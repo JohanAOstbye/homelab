@@ -19,11 +19,52 @@ module "halvnais" {
     provider = "keycloak"
   }
 
+  # IP plan (DHCP pool is .64-.137): .10-.12 Proxmox hosts, .20 VIP, .21-.29 Talos VMs,
+  # .31-.39 bare-metal Talos, .40 Home Assistant
   nodes = {
-    provider           = "local"
-    kubernetes_version = "1.33.0"
-    talos_version      = ""
-    pools              = {}
+    provider           = "proxmox"
+    kubernetes_version = "1.37.1"
+    talos_version      = "v1.14.7"
+    proxmox = {
+      endpoint = "https://10.0.0.10:8006/"
+    }
+    network = {
+      cidr    = "10.0.0.0/24"
+      gateway = "10.0.0.138"
+      vip     = "10.0.0.20"
+    }
+    pools = {
+      hp-cp = {
+        role      = "hybrid"
+        location  = "pve-hp-01"
+        cpu       = 4
+        memory    = 8192
+        disk_size = 80
+        machines  = { cp-0 = { ip = "10.0.0.21" } }
+      }
+      hp-worker = {
+        role      = "worker"
+        location  = "pve-hp-01"
+        cpu       = 4
+        memory    = 8192
+        disk_size = 100
+        machines  = { wk-0 = { ip = "10.0.0.22" } }
+      }
+      # Boot from the Talos v1.14.7 metal ISO, then add the machine with its disk and MAC:
+      #   beelink = { ip = "10.0.0.31", install_disk = "/dev/nvme0n1", mac = "..." }
+      #   dell    = { ip = "10.0.0.32", install_disk = "...",          mac = "..." }
+      metal-cp = {
+        role     = "hybrid"
+        platform = "metal"
+        machines = {}
+      }
+      #   xps = { ip = "10.0.0.33", install_disk = "/dev/nvme0n1", mac = "<USB-C adapter MAC>" }
+      metal-worker = {
+        role     = "worker"
+        platform = "metal"
+        machines = {}
+      }
+    }
   }
 
   network_cidr = "10.64.0.0/15"
@@ -31,6 +72,7 @@ module "halvnais" {
   hcloud_token                  = var.hcloud_token
   twingate_api_token            = var.twingate_api_token
   cloudflare_api_token          = var.cloudflare_api_token
+  proxmox_api_token             = var.proxmox_api_token
   tailscale_oauth_client_id     = var.tailscale_oauth_client_id
   tailscale_oauth_client_secret = var.tailscale_oauth_client_secret
 

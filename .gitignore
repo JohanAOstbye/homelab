@@ -51,3 +51,5 @@ config
 
 # ArgoCD (if added later)
 argocd-*
+# Downloaded images (Home Assistant OS)
+.cache/
