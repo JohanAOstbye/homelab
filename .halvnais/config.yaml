@@ -9,11 +9,12 @@ config:
   providers:
     dns: cloudflare
     secrets: openbao
-    hosting: local
+    hosting: proxmox
     expose: ddns
     vpn: tailscale
     auth: keycloak
     git: internal
+    cni: cilium
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
