@@ -15,6 +15,7 @@ config:
     auth: keycloak
     git: forgejo
     cni: cilium
+  lokiArchiveStore: none
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
