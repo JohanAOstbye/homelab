@@ -40,7 +40,7 @@ module "halvnais" {
         location       = "pve-hp-01"
         prefer_workers = true
         cpu            = 4
-        memory         = 12288
+        memory         = 8192
         disk_size      = 150
         machines       = { cp-0 = { ip = "10.0.0.21" } }
       }
@@ -48,7 +48,7 @@ module "halvnais" {
         role      = "hybrid"
         location  = "pve-bl-01"
         cpu       = 6
-        memory    = 12288
+        memory    = 8192
         disk_size = 200
         machines  = { cp-1 = { ip = "10.0.0.23" } }
       }
@@ -56,9 +56,17 @@ module "halvnais" {
         role      = "worker"
         location  = "pve-hp-01"
         cpu       = 4
-        memory    = 12288
+        memory    = 15360
         disk_size = 150
         machines  = { wk-0 = { ip = "10.0.0.22" } }
+      }
+      bl-worker = {
+        role      = "worker"
+        location  = "pve-bl-01"
+        cpu       = 8
+        memory    = 9216
+        disk_size = 200
+        machines  = { wk-1 = { ip = "10.0.0.24" } }
       }
       # Boot from the Talos v1.14.7 metal ISO, then add the machine with its disk and MAC:
       #   beelink = { ip = "10.0.0.31", install_disk = "/dev/nvme0n1", mac = "..." }
