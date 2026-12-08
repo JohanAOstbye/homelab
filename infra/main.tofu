@@ -36,12 +36,13 @@ module "halvnais" {
     }
     pools = {
       hp-cp = {
-        role      = "hybrid"
-        location  = "pve-hp-01"
-        cpu       = 4
-        memory    = 12288
-        disk_size = 150
-        machines  = { cp-0 = { ip = "10.0.0.21" } }
+        role           = "hybrid"
+        location       = "pve-hp-01"
+        prefer_workers = true
+        cpu            = 4
+        memory         = 12288
+        disk_size      = 150
+        machines       = { cp-0 = { ip = "10.0.0.21" } }
       }
       hp-worker = {
         role      = "worker"
