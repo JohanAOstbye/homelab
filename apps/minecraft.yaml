@@ -1,5 +1,0 @@
-name: minecraft
-namespace: minecraft
-halvnais:
-  repository: https://git.ostbye.dev/johanaostbye/minecraft.git
-  revision: main

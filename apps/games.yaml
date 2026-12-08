@@ -1,0 +1,16 @@
+name: games
+namespace: games
+# The per-app AppProject allows the GameServer CRD. RBAC kinds are never allowed for
+# cluster apps, so the platform installs deploy/rbac.yaml (halvnais apps/games-rbac.yaml).
+# The halvnais-appproject chart makes the namespace.
+clusterResources:
+  - group: apiextensions.k8s.io
+    kind: CustomResourceDefinition
+source:
+  # GameServer operator and web UI defined in its own repo. See its README.
+  repository: https://git.ostbye.dev/johanaostbye/games.git
+  revision: main
+  path: deploy
+  directory:
+    recurse: true
+    exclude: "{rbac.yaml,namespace.yaml}"
