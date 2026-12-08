@@ -40,7 +40,7 @@ module "halvnais" {
         location  = "pve-hp-01"
         cpu       = 4
         memory    = 8192
-        disk_size = 80
+        disk_size = 150
         machines  = { cp-0 = { ip = "10.0.0.21" } }
       }
       hp-worker = {
@@ -48,7 +48,7 @@ module "halvnais" {
         location  = "pve-hp-01"
         cpu       = 4
         memory    = 8192
-        disk_size = 100
+        disk_size = 150
         machines  = { wk-0 = { ip = "10.0.0.22" } }
       }
       # Boot from the Talos v1.14.7 metal ISO, then add the machine with its disk and MAC:
