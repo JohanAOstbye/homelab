@@ -17,6 +17,8 @@ config:
     cni: cilium
   lokiArchiveStore: none
   loadBalancerAddresses: 10.0.0.50-10.0.0.59
+  disabledApps:
+    - core-kafka
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye

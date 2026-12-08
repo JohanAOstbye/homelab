@@ -39,7 +39,7 @@ module "halvnais" {
         role      = "hybrid"
         location  = "pve-hp-01"
         cpu       = 4
-        memory    = 8192
+        memory    = 12288
         disk_size = 150
         machines  = { cp-0 = { ip = "10.0.0.21" } }
       }
@@ -47,7 +47,7 @@ module "halvnais" {
         role      = "worker"
         location  = "pve-hp-01"
         cpu       = 4
-        memory    = 8192
+        memory    = 12288
         disk_size = 150
         machines  = { wk-0 = { ip = "10.0.0.22" } }
       }
