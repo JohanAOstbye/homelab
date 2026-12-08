@@ -36,7 +36,7 @@ gitea:
   admin_username: johanaostbye
   admin_password_secret:
     name: gitea-admin
-    namespace: core-gitea
+    namespace: core-git
     key: password
 containerRegistry:
   # ghcr.io creds for pulling private platform images (dashboard, docs) published
