@@ -29,3 +29,10 @@ variable "tailscale_oauth_client_secret" {
   sensitive   = true
   default     = ""
 }
+
+variable "proxmox_api_token" {
+  description = "Proxmox API token ('user@realm!tokenid=secret')."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
