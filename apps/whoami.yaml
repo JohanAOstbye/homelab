@@ -2,7 +2,7 @@ name: whoami
 namespace: whoami
 source:
   repository: https://halkeye.github.io/helm-charts
-  revision: "0.3.2"
+  revision: "1.0.1"
   chart: whoami
   values:
     replicaCount: 2
