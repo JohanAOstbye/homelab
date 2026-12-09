@@ -1,12 +1,8 @@
 name: home
 namespace: home
 source:
-  # Homepage dashboard defined in its own repo (config + manifests). The init
-  # container in deploy/ syncs config/ into the homepage config dir. See its README.
+  # Homepage dashboard defined in its own repo. Argo CD builds its kustomization.yaml, which turns
+  # config/ into a hashed ConfigMap, so a config change rolls the Deployment. See its README.
   repository: https://git.ostbye.dev/johanaostbye/home.git
   revision: main
-  path: deploy
-  directory:
-    recurse: true
-    # Cluster RBAC is installed by the platform (halvnais apps/home-rbac.yaml).
-    exclude: cluster-rbac.yaml
+  path: .
