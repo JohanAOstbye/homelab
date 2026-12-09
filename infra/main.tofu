@@ -28,6 +28,10 @@ module "halvnais" {
     cni                = "cilium"
     # Platform on control-plane nodes, apps only on workers (halvnais.io/pool labels + worker taint).
     split_workloads = true
+    # containerd pulls through the zot cache (config.registryCache), falls back to the upstream.
+    registry_mirrors = { for r in ["docker.io", "ghcr.io", "quay.io", "registry.k8s.io", "code.forgejo.org"] :
+      r => "http://10.0.0.53:5000/v2/${r}"
+    }
     proxmox = {
       endpoint = "https://10.0.0.10:8006/"
     }
