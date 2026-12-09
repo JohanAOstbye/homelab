@@ -26,6 +26,8 @@ config:
     only: true
   proxmoxEndpoint: https://10.0.0.10:8006
   splitWorkloads: true
+  # Single cluster: nothing federates the fleet overview from here.
+  fleetFederateExpose: false
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
