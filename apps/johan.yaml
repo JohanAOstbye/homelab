@@ -1,0 +1,5 @@
+name: johan
+namespace: johan
+halvnais:
+  repository: https://git.ostbye.dev/johanaostbye/johan.git
+  revision: main
