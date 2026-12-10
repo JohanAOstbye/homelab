@@ -39,6 +39,11 @@ config:
   # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
   gatewayAuthHosts:
     whoami.ostbye.dev: whoami
+    halvnais.ostbye.dev: core-halvnais
+    home.ostbye.dev: home
+    games.ostbye.dev: games
+    # Only /hub is protected: its own callback, as the public route has no OIDC filter.
+    johan.ostbye.dev/hub: johan
   proxmoxEndpoint: https://10.0.0.10:8006
   # Raw-manifest apps that still read platform keys through the secret-store ClusterSecretStore.
   secretStoreExtraNamespaces:
