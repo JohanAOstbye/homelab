@@ -1,0 +1,6 @@
+dependencies:
+- name: whoami
+  repository: https://halkeye.github.io/helm-charts
+  version: 1.0.1
+digest: sha256:e4f8769dc6dadb24f40718a02679cc9c4e031dd8e2e6e3c419a99df8da2f85da
+generated: "2026-12-10T22:54:40.248041+01:00"

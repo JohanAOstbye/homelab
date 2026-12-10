@@ -1,8 +1,7 @@
 name: whoami
 namespace: whoami
 source:
-  repository: https://halkeye.github.io/helm-charts
-  revision: "1.0.1"
-  chart: whoami
-  values:
-    replicaCount: 2
+  # Wrapper chart: the halkeye whoami chart plus the Envoy Gateway native OIDC route and policies.
+  repository: https://github.com/JohanAOstbye/homelab.git
+  revision: main
+  path: deploy/whoami

@@ -1,6 +1,6 @@
 # whoami.ostbye.dev on Envoy Gateway native OIDC (Keycloak client envoy-gateway, callback
-# https://whoami.ostbye.dev/oauth2/callback, listed in config.gatewayAuthHosts). To go back, delete
-# apps/whoami-oidc.yaml (the oauth2-proxy setup is untouched). Same policy as halvnais-app's
+# https://whoami.ostbye.dev/oauth2/callback, listed in config.gatewayAuthHosts). To go back, delete this file
+# (the oauth2-proxy setup is untouched). Same policy as halvnais-app's
 # envoy-oidc mode renders; the gateway ClientTrafficPolicy removes client X-Auth-Request-* headers first.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
