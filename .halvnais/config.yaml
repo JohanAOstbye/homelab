@@ -22,6 +22,9 @@ config:
   registryCache:
     enabled: true
     address: 10.0.0.53
+  # games-rbac installs the games operator's namespaced Role.
+  platformNamespaces:
+    - games
   disabledApps:
     - core-kafka
   keycloakGithub:
