@@ -1,0 +1,7 @@
+name: ostbye-apex
+namespace: ostbye-apex
+source:
+  # HTTPRoute that 301-redirects the bare zone ostbye.dev to johan.ostbye.dev. Lives in the johan repo.
+  repository: https://git.ostbye.dev/johanaostbye/johan.git
+  revision: main
+  path: deploy
