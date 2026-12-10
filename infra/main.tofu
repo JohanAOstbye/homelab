@@ -111,8 +111,16 @@ module "halvnais" {
   }
 }
 
+# Human-entered secrets (infra/secrets.sops.yaml). They land in the openbao-seed Secret; the OpenBao pod
+# loads them on every start, so they win over values written by hand in OpenBao.
+data "sops_file" "secrets" {
+  source_file = "${path.module}/secrets.sops.yaml"
+}
+
 module "halvnais-cluster" {
   source = "git::git@github.com:JohanAOstbye/halvnais.git//opentofu/cluster?ref=main"
 
-  cluster_config = module.halvnais.cluster_config
+  cluster_config = merge(module.halvnais.cluster_config, {
+    platform_secrets = merge(module.halvnais.cluster_config.platform_secrets, data.sops_file.secrets.data)
+  })
 }
