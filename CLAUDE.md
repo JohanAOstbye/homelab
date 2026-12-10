@@ -27,4 +27,4 @@ None. Push to main; ArgoCD reconciles apps/ automatically.
 
 State and plan are encrypted (`infra/encryption.tofu`, pbkdf2 + aes_gcm). Key provider comes from env `TF_ENCRYPTION` (in `infra/.env.sops`; GitHub secret `TF_ENCRYPTION` for CI).
 - Lose the passphrase = lose the state. Keep it in a password manager too.
-- After the first encrypted apply: remove the `unencrypted` method and `fallback` blocks, delete `infra/terraform.tfstate.backup`, keep an off-machine backup of the encrypted `terraform.tfstate`.
+- After the first encrypted apply: remove the `unencrypted` method and `fallback` blocks, the encrypted `terraform.tfstate` and `.backup` are committed to git; keep a second copy off-machine too.
