@@ -22,3 +22,9 @@ None. Push to main; ArgoCD reconciles apps/ automatically.
 - TF state is local (terraform.tfstate in infra/). Ensure this machine has git-crypt or access to .env.sops secrets.
 - Each app in apps/ points to a separate repo (games, home) or defines inline resources.
 - .halvnais/ config drives platform cluster features (encryption, certificate issuers, persistent storage).
+
+## OpenTofu state encryption
+
+State and plan are encrypted (`infra/encryption.tofu`, pbkdf2 + aes_gcm). Key provider comes from env `TF_ENCRYPTION` (in `infra/.env.sops`; GitHub secret `TF_ENCRYPTION` for CI).
+- Lose the passphrase = lose the state. Keep it in a password manager too.
+- After the first encrypted apply: remove the `unencrypted` method and `fallback` blocks, delete `infra/terraform.tfstate.backup`, keep an off-machine backup of the encrypted `terraform.tfstate`.
