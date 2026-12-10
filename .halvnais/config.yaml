@@ -51,8 +51,8 @@ config:
   secretStoreExtraNamespaces:
     - games
     - home
-  # Persistent OpenBao (file storage on a PVC, static-seal auto-unseal).
-  openbaoMode: server
+  # Persistent OpenBao (Raft storage on a PVC, static-seal auto-unseal). dev = rollback.
+  openbaoMode: raft
   # Keys outside "<namespace>-*" a namespace's own OpenBao store may read.
   openbaoExtraKeys:
     trainr: ["test-trainr--*"]
