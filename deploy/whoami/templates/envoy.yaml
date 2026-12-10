@@ -89,7 +89,8 @@ spec:
       inline: |
         function envoy_on_request(handle)
           local md = handle:streamInfo():dynamicMetadata():get("envoy.filters.http.jwt_authn")
-          for _, claims in pairs(md or {}) do
+          if type(md) ~= "table" then return end
+          for _, claims in pairs(md) do
             if type(claims) == "table" and type(claims.groups) == "table" then
               handle:headers():replace("X-Auth-Request-Groups", table.concat(claims.groups, ","))
               return
