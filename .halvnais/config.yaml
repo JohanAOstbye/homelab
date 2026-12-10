@@ -15,8 +15,11 @@ config:
     auth: keycloak
     git: forgejo
     cni: cilium
+    # Envoy Gateway next to Traefik (Traefik .50, Envoy gatewayEnvoyAddress); envoy alone takes .50.
+    gateway: both
   lokiArchiveStore: none
   loadBalancerAddresses: 10.0.0.50-10.0.0.59
+  gatewayEnvoyAddress: 10.0.0.51
   # zot pull-through cache on the LAN (.50 Traefik, .52 games); nodes.registry_mirrors in infra/main.tofu.
   registryCache:
     enabled: true
