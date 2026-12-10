@@ -62,6 +62,7 @@ spec:
           - {claim: sub, header: X-Auth-Request-User}
           - {claim: preferred_username, header: X-Auth-Request-Preferred-Username}
           - {claim: email, header: X-Auth-Request-Email}
+          - {claim: name, header: X-Auth-Request-Name}
   authorization:
     defaultAction: Deny
     rules:
