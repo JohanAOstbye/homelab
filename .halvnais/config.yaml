@@ -34,6 +34,9 @@ config:
     only: true
   keycloakDiscord:
     enabled: true
+  # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
+  gatewayAuthHosts:
+    whoami.ostbye.dev: whoami
   proxmoxEndpoint: https://10.0.0.10:8006
   # Raw-manifest apps that still read platform keys through the secret-store ClusterSecretStore.
   secretStoreExtraNamespaces:

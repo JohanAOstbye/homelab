@@ -1,0 +1,7 @@
+name: whoami-oidc
+namespace: whoami
+source:
+  # Stage 1 of Envoy Gateway native OIDC: whoami.ostbye.dev with oidc + jwt instead of oauth2-proxy.
+  repository: https://github.com/JohanAOstbye/homelab.git
+  revision: main
+  path: deploy/whoami-oidc

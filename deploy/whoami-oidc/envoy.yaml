@@ -1,0 +1,98 @@
+# whoami.ostbye.dev on Envoy Gateway native OIDC (Keycloak client envoy-gateway, callback
+# https://whoami.ostbye.dev/oauth2/callback, listed in config.gatewayAuthHosts). To go back, delete
+# apps/whoami-oidc.yaml (the oauth2-proxy setup is untouched). Same policy as halvnais-app's
+# envoy-oidc mode renders; the gateway ClientTrafficPolicy removes client X-Auth-Request-* headers first.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: whoami-oidc
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: halvnais-envoy-gateway
+      namespace: core-traefik
+      sectionName: https
+  hostnames:
+    - whoami.ostbye.dev
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: whoami
+          port: 80
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: whoami-oidc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: whoami-oidc
+  oidc:
+    provider:
+      issuer: https://keycloak.ostbye.dev/realms/homelab
+    clientID: envoy-gateway
+    clientSecret:
+      name: envoy-gateway-oidc
+      namespace: core-traefik
+    scopes: [openid, profile, email]
+    cookieNames:
+      idToken: halvnais_id_token
+    # jwt reads the ID token from its cookie, so the cookie must not be encrypted.
+    disableTokenEncryption: true
+    refreshToken: true
+    logoutPath: /logout
+  jwt:
+    providers:
+      - name: keycloak
+        issuer: https://keycloak.ostbye.dev/realms/homelab
+        remoteJWKS:
+          uri: https://keycloak.ostbye.dev/realms/homelab/protocol/openid-connect/certs
+        extractFrom:
+          cookies: [halvnais_id_token]
+        claimToHeaders:
+          - {claim: sub, header: X-Auth-Request-User}
+          - {claim: preferred_username, header: X-Auth-Request-Preferred-Username}
+          - {claim: email, header: X-Auth-Request-Email}
+  authorization:
+    defaultAction: Deny
+    rules:
+      - action: Allow
+        principal:
+          jwt:
+            provider: keycloak
+            claims:
+              - name: groups
+                valueType: StringArray
+                values: [admin]
+---
+# claimToHeaders cannot carry an array claim: join groups into X-Auth-Request-Groups from the verified jwt metadata.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: whoami-oidc-groups
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: whoami-oidc
+  lua:
+    - type: Inline
+      inline: |
+        function envoy_on_request(handle)
+          local md = handle:streamInfo():dynamicMetadata():get("envoy.filters.http.jwt_authn")
+          for _, claims in pairs(md or {}) do
+            if type(claims) == "table" and type(claims.groups) == "table" then
+              handle:headers():replace("X-Auth-Request-Groups", table.concat(claims.groups, ","))
+              return
+            end
+          end
+        end
