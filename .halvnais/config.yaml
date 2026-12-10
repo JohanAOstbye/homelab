@@ -36,6 +36,8 @@ config:
   secretStoreExtraNamespaces:
     - games
     - home
+  # Persistent OpenBao (file storage on a PVC, static-seal auto-unseal).
+  openbaoMode: server
   # Keys outside "<namespace>-*" a namespace's own OpenBao store may read.
   openbaoExtraKeys:
     trainr: ["test-trainr--*"]
