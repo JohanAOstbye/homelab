@@ -32,6 +32,13 @@ config:
   keycloakDiscord:
     enabled: true
   proxmoxEndpoint: https://10.0.0.10:8006
+  # Raw-manifest apps that still read platform keys through the secret-store ClusterSecretStore.
+  secretStoreExtraNamespaces:
+    - games
+    - home
+  # Keys outside "<namespace>-*" a namespace's own OpenBao store may read.
+  openbaoExtraKeys:
+    trainr: ["test-trainr--*"]
   splitWorkloads: true
   # Single cluster: nothing federates the fleet overview from here.
   fleetFederateExpose: false
