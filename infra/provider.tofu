@@ -16,6 +16,10 @@ terraform {
       source  = "bpg/proxmox"
       version = "~> 0.125"
     }
+    sops = {
+      source  = "carlpett/sops"
+      version = "~> 1.2"
+    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.6"
