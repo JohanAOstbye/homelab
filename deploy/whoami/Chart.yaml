@@ -1,0 +1,7 @@
+apiVersion: v2
+name: whoami
+version: 0.1.0
+dependencies:
+  - name: whoami
+    version: 1.0.1
+    repository: https://halkeye.github.io/helm-charts
