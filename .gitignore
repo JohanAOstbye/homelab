@@ -26,6 +26,7 @@ logs/
 # Backup files
 *.bak
 *.backup
+!infra/terraform.tfstate.backup
 
 # Secrets (local development)
 secrets/
@@ -44,9 +45,7 @@ dist/
 kubeconfig*
 config
 
-# Terraform (if added later)
-*.tfstate
-*.tfstate.backup
+# Terraform (state in infra/ is encrypted and committed)
 .terraform/
 
 # ArgoCD (if added later)
