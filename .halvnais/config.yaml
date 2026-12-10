@@ -28,7 +28,6 @@ config:
     adminUsers:
       - JohanAOstbye
     only: true
-    masterIdp: true
   keycloakDiscord:
     enabled: true
   proxmoxEndpoint: https://10.0.0.10:8006
