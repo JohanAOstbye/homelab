@@ -6,21 +6,14 @@ terraform {
       keys = key_provider.pbkdf2.main
     }
 
-    # TODO: remove this method and both fallback blocks after the first encrypted apply.
-    method "unencrypted" "migrate" {}
-
     state {
-      method = method.aes_gcm.main
-      fallback {
-        method = method.unencrypted.migrate
-      }
+      method   = method.aes_gcm.main
+      enforced = true
     }
 
     plan {
-      method = method.aes_gcm.main
-      fallback {
-        method = method.unencrypted.migrate
-      }
+      method   = method.aes_gcm.main
+      enforced = true
     }
   }
 }
