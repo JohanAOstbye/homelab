@@ -36,6 +36,8 @@ config:
     only: true
   keycloakDiscord:
     enabled: true
+  # oauth2-proxy or envoy-oidc: envoy-oidc drops oauth2-proxy. Set oauth2-proxy again to roll back.
+  gatewayAuth: envoy-oidc
   # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
   gatewayAuthHosts:
     whoami.ostbye.dev: whoami
