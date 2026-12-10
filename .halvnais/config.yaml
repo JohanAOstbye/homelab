@@ -16,6 +16,8 @@ config:
     git: forgejo
     cni: cilium
     gateway: envoy
+    # No off-cluster backup yet: local pg_dump CronJob only (core-pgdump).
+    backup: none
   lokiArchiveStore: none
   loadBalancerAddresses: 10.0.0.50-10.0.0.59
   # zot pull-through cache on the LAN (.50 Traefik, .52 games); nodes.registry_mirrors in infra/main.tofu.
@@ -50,6 +52,8 @@ config:
   splitWorkloads: true
   # Single cluster: nothing federates the fleet overview from here.
   fleetFederateExpose: false
+  # Longhorn RecurringJobs (hourly/daily snapshots) for volumes labelled recurring-job-group.longhorn.io/important.
+  localSnapshots: true
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
