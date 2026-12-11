@@ -1,0 +1,21 @@
+# App-level long-term rollups. The `release` label is what core-monitoring's Prometheus ruleSelector matches;
+# the longterm:* prefix is what its remote write to VictoriaMetrics keeps. Same 6h group as halvnais-longterm.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: longterm-apps
+  labels:
+    release: core-monitoring
+spec:
+  groups:
+    - name: apps.longterm
+      interval: 6h
+      rules:
+        # games_players_online has a `name` label per server (games app).
+        - record: longterm:games_players_avg:6h
+          expr: avg by (name) (avg_over_time(games_players_online[6h]))
+        - record: longterm:games_players_max:6h
+          expr: max by (name) (max_over_time(games_players_online[6h]))
+        # johan_whoami_answers_total{answer} is not exported yet; no series until it appears. Rolling 1d window.
+        - record: longterm:johan_whoami_answers_no_increase:1d
+          expr: sum(increase(johan_whoami_answers_total{answer="no"}[1d]))

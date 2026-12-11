@@ -1,0 +1,6 @@
+name: longterm-rules
+namespace: longterm-rules
+source:
+  repository: https://github.com/JohanAOstbye/homelab.git
+  revision: main
+  path: deploy/longterm-rules
