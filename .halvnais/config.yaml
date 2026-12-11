@@ -19,6 +19,25 @@ config:
     # No off-cluster backup yet: local pg_dump CronJob only (core-pgdump).
     backup: none
   lokiArchiveStore: none
+  acmeEmail: johan@ostbye.dev
+  # Opt-in platform apps. core-pgdump: local pg_dump CronJob (no off-cluster backup).
+  enabledApps:
+    - core-pgdump
+  pgdumpTargets:
+    - name: keycloak
+      host: core-keycloak-postgresql.core-keycloak.svc
+      namespace: core-keycloak
+      secret: core-keycloak-db
+      user: keycloak
+      database: keycloak
+    - name: trainr
+      host: trainr-db.trainr.svc
+      namespace: trainr
+      secret: trainr-db-credentials
+    - name: trainr-test
+      host: trainr-test-db.trainr.svc
+      namespace: trainr
+      secret: trainr-test-db-credentials
   loadBalancerAddresses: 10.0.0.50-10.0.0.59
   # zot pull-through cache on the LAN (.50 Traefik, .52 games); nodes.registry_mirrors in infra/main.tofu.
   registryCache:
@@ -37,6 +56,18 @@ config:
     only: true
   keycloakDiscord:
     enabled: true
+    guestRole: games-guest
+  # Login page look (ostbye.dev: warm near-black, faint grid, monospace).
+  keycloakLoginTheme:
+    terminal: true
+    bg: "#15140f"
+    panel: "#1b1a14"
+    line: "#2c2a22"
+    fg: "#ece6d6"
+    dim: "#8f8a7c"
+    accent: "#e8875a"
+    link: "#e8875a"
+    font: '"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace'
   # oauth2-proxy or envoy-oidc: envoy-oidc drops oauth2-proxy. Set oauth2-proxy again to roll back.
   gatewayAuth: envoy-oidc
   # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
