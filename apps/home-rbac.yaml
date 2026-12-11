@@ -1,0 +1,10 @@
+name: home-rbac
+namespace: home-rbac
+# Cluster read RBAC for the homepage dashboard (app "home"). The namespace is in
+# config.clusterRbacNamespaces, so this app may create ClusterRole and ClusterRoleBinding.
+source:
+  repository: https://git.ostbye.dev/johanaostbye/home.git
+  revision: main
+  path: deploy
+  directory:
+    include: cluster-rbac.yaml

@@ -1,0 +1,15 @@
+name: cluster-agent-rbac
+namespace: cluster-agent-rbac
+# Cluster RBAC for the cluster-agent (app "cluster-agent", which runs with rbac.scope=workload).
+# The namespace is in config.clusterRbacNamespaces, so this app may create ClusterRole and
+# ClusterRoleBinding.
+source:
+  repository: https://github.com/JohanAOstbye/cluster-agent.git
+  revision: main
+  path: charts/cluster-agent
+  values:
+    rbac:
+      scope: cluster
+      serviceAccount:
+        name: cluster-agent
+        namespace: cluster-agent

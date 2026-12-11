@@ -1,7 +1,7 @@
 name: games
 namespace: games
-# The per-app AppProject allows the GameServer CRD. RBAC kinds are never allowed for
-# cluster apps, so the platform installs deploy/rbac.yaml (halvnais apps/games-rbac.yaml).
+# The per-app AppProject allows the GameServer CRD. The operator's Role and RoleBinding
+# (deploy/rbac.yaml) live in this namespace.
 # The halvnais-appproject chart makes the namespace.
 clusterResources:
   - group: apiextensions.k8s.io
@@ -13,4 +13,4 @@ source:
   path: deploy
   directory:
     recurse: true
-    exclude: "{rbac.yaml,namespace.yaml}"
+    exclude: namespace.yaml
