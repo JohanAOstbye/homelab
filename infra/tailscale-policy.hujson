@@ -1,0 +1,39 @@
+// Tailscale policy file, applied by tailscale.tofu. Edit here, not in the admin console.
+{
+	// Allow all connections between devices in the tailnet.
+	"grants": [
+		{"src": ["*"], "dst": ["*"], "ip": ["*"]},
+	],
+
+	// Members may SSH into their own devices in check mode.
+	"ssh": [
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["autogroup:self"],
+			"users":  ["autogroup:nonroot", "root"],
+		},
+	],
+
+	"tagOwners": {
+		"tag:github-actions": ["autogroup:admin"],
+		"tag:halvnais":       ["autogroup:admin"],
+		"tag:exit":           ["autogroup:admin"],
+	},
+
+	"acls": [
+		{
+			"action": "accept",
+			"src":    ["tag:github-actions"],
+			"dst":    ["100.70.17.19:6443", "100.70.17.19:*"],
+		},
+	],
+
+	// Approve routes without a click in the admin console. The halvnais subnet router
+	// (Connector, tag:halvnais) gets a new node when it is recreated; without this its
+	// 10.0.0.0/8 route stays unapproved and the cluster is unreachable over Tailscale.
+	"autoApprovers": {
+		"exitNode": ["tag:exit"],
+		"routes":   {"10.0.0.0/8": ["tag:halvnais"]},
+	},
+}
