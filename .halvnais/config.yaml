@@ -24,9 +24,10 @@ config:
   registryCache:
     enabled: true
     address: 10.0.0.53
-  # games-rbac installs the games operator's namespaced Role.
-  platformNamespaces:
-    - games
+  # Apps in these namespaces may create ClusterRole and ClusterRoleBinding.
+  clusterRbacNamespaces:
+    - home-rbac
+    - cluster-agent-rbac
   disabledApps:
     - core-kafka
   keycloakGithub:
