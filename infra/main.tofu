@@ -51,14 +51,12 @@ module "halvnais" {
         machines       = { cp-0 = { ip = "10.0.0.21" } }
       }
       bl-cp = {
-        role     = "hybrid"
-        location = "pve-bl-01"
-        # 8 GB: Keycloak and Tempo filled it (page faults, disk IO); they now prefer cp-2.
-        prefer_workers = true
-        cpu            = 6
-        memory         = 8192
-        disk_size      = 200
-        machines       = { cp-1 = { ip = "10.0.0.23" } }
+        role      = "hybrid"
+        location  = "pve-bl-01"
+        cpu       = 6
+        memory    = 8192
+        disk_size = 200
+        machines  = { cp-1 = { ip = "10.0.0.23" } }
       }
       hp-worker = {
         role      = "worker"
