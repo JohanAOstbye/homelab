@@ -21,14 +21,6 @@
 		"tag:exit":           ["autogroup:admin"],
 	},
 
-	"acls": [
-		{
-			"action": "accept",
-			"src":    ["tag:github-actions"],
-			"dst":    ["100.70.17.19:6443", "100.70.17.19:*"],
-		},
-	],
-
 	// Approve routes without a click in the admin console. The halvnais subnet router
 	// (Connector, tag:halvnais) gets a new node when it is recreated; without this its
 	// 10.0.0.0/8 route stays unapproved and the cluster is unreachable over Tailscale.
