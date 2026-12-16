@@ -93,6 +93,12 @@ config:
   fleetFederateExpose: false
   # Longhorn RecurringJobs (hourly/daily snapshots) for volumes labelled recurring-job-group.longhorn.io/important.
   localSnapshots: true
+  # Monitoring sized for a low-traffic homelab: lower requests, the chart's limits stay.
+  monitoringResources:
+    tempo: {memoryRequest: 256Mi}
+    grafana: {memoryRequest: 256Mi}
+    alloy: {memoryRequest: 160Mi, cpuRequest: 25m}
+    lokiCanary: {memoryRequest: 16Mi, cpuRequest: 5m}
 gitCreds:
   main:
     base: https://github.com/JohanAOstbye
