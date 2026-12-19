@@ -1,0 +1,140 @@
+# proxmox.ostbye.dev: Proxmox UI behind Envoy Gateway native OIDC (Keycloak client envoy-gateway, callback
+# https://proxmox.ostbye.dev/oauth2/callback, listed in config.gatewayAuthHosts). Login to Proxmox itself is the Keycloak
+# realm "keycloak" (infra/proxmox-oidc.tofu). root@pam stays on https://10.0.0.10:8006 as break-glass.
+# The route and its SecurityPolicy live in this one file: the route never exists without the gate.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: pve-hp-01
+spec:
+  endpoints:
+    - ip:
+        address: 10.0.0.10
+        port: 8006
+  tls:
+    # shortcut: Proxmox serves a self-signed cert, so it is not verified; the hop is LAN-only. Upgrade: trust pve-root-ca.pem via caCertificateRefs.
+    insecureSkipVerify: true
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: proxmox
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: halvnais-envoy-gateway
+      namespace: core-traefik
+      sectionName: https
+  hostnames:
+    - proxmox.ostbye.dev
+  rules:
+    - backendRefs:
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: pve-hp-01
+          port: 8006
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: proxmox
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: proxmox
+  oidc:
+    provider:
+      issuer: https://keycloak.ostbye.dev/realms/homelab
+    clientID: envoy-gateway
+    clientSecret:
+      name: envoy-gateway-oidc
+      namespace: core-traefik
+    scopes: [openid, profile, email]
+    cookieNames:
+      idToken: halvnais_id_token
+    # jwt reads the ID token from its cookie, so the cookie must not be encrypted.
+    disableTokenEncryption: true
+    refreshToken: true
+    logoutPath: /logout
+  jwt:
+    providers:
+      - name: keycloak
+        issuer: https://keycloak.ostbye.dev/realms/homelab
+        remoteJWKS:
+          uri: https://keycloak.ostbye.dev/realms/homelab/protocol/openid-connect/certs
+        extractFrom:
+          cookies: [halvnais_id_token]
+  authorization:
+    defaultAction: Deny
+    rules:
+      - action: Allow
+        principal:
+          jwt:
+            provider: keycloak
+            claims:
+              - name: groups
+                valueType: StringArray
+                values: [admin]
+---
+# Console websockets (/api2/json/nodes/*/vncwebsocket) outlive the default route timeout.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: proxmox
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: proxmox
+  timeout:
+    http:
+      requestTimeout: 0s
+---
+# No password logins through this host: POST .../access/ticket only passes as a ticket renewal (password = PVE:<ticket>).
+# OIDC logins (/access/openid/*) are separate endpoints and stay open.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: proxmox-no-password
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: proxmox
+  lua:
+    - type: Inline
+      inline: |
+        local function deny(handle)
+          handle:respond({[":status"] = "403"}, "password login is disabled on this host\n")
+        end
+        local function unescape(s)
+          s = s:gsub("%+", " ")
+          return (s:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+        end
+        function envoy_on_request(handle)
+          local h = handle:headers()
+          local method, raw = h:get(":method"), h:get(":path")
+          if method == "GET" or method == "HEAD" or method == "OPTIONS" then return end
+          if not unescape(raw):lower():find("/access/ticket", 1, true) then return end
+          -- Parameters in the query string or a non-form body are not inspected: refuse.
+          local ct = (h:get("content-type") or ""):lower()
+          if raw:find("?", 1, true) or ct:sub(1, 33) ~= "application/x-www-form-urlencoded" then return deny(handle) end
+          local body = handle:body()
+          local data = body and body:getBytes(0, body:length()) or ""
+          local n, renewal = 0, true
+          for pair in data:gmatch("[^&]+") do
+            local k, v = pair:match("^([^=]*)=?(.*)$")
+            if unescape(k) == "password" then
+              n = n + 1
+              renewal = renewal and unescape(v):sub(1, 4) == "PVE:"
+            end
+          end
+          if n ~= 1 or not renewal then return deny(handle) end
+        end

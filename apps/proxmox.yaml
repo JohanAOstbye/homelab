@@ -1,0 +1,7 @@
+name: proxmox
+namespace: proxmox
+source:
+  # Chart: Envoy Gateway route to the Proxmox UI (Backend 10.0.0.10:8006) behind Keycloak OIDC, no password logins.
+  repository: https://github.com/JohanAOstbye/homelab.git
+  revision: main
+  path: deploy/proxmox

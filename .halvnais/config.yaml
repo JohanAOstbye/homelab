@@ -74,6 +74,7 @@ config:
   # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
   gatewayAuthHosts:
     whoami.ostbye.dev: whoami
+    proxmox.ostbye.dev: proxmox
     halvnais.ostbye.dev: core-halvnais
     games.ostbye.dev: games
     # Only /hub is protected: its own callback, as the public route has no OIDC filter.
