@@ -45,7 +45,6 @@ config:
     address: 10.0.0.53
   # Apps in these namespaces may create ClusterRole and ClusterRoleBinding.
   clusterRbacNamespaces:
-    - home-rbac
     - cluster-agent-rbac
   disabledApps:
     - core-kafka
@@ -74,7 +73,6 @@ config:
   gatewayAuthHosts:
     whoami.ostbye.dev: whoami
     halvnais.ostbye.dev: core-halvnais
-    home.ostbye.dev: home
     games.ostbye.dev: games
     # Only /hub is protected: its own callback, as the public route has no OIDC filter.
     johan.ostbye.dev/hub: johan
@@ -82,7 +80,6 @@ config:
   # Raw-manifest apps that still read platform keys through the secret-store ClusterSecretStore.
   secretStoreExtraNamespaces:
     - games
-    - home
   # Persistent OpenBao (Raft storage on a PVC, static-seal auto-unseal). dev = rollback.
   openbaoMode: raft
   # Keys outside "<namespace>-*" a namespace's own OpenBao store may read.
