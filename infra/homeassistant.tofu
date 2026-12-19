@@ -25,6 +25,11 @@ resource "proxmox_virtual_environment_file" "haos_image" {
   }
 
   depends_on = [terraform_data.haos_image]
+
+  # Only the first install reads the image; a missing local .cache file must never replace it.
+  lifecycle {
+    ignore_changes = [source_file]
+  }
 }
 
 resource "proxmox_virtual_environment_vm" "homeassistant" {
@@ -71,5 +76,10 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
     bridge      = "vmbr0"
     model       = "virtio"
     mac_address = "BC:24:11:48:41:01" # fixed, so the router DHCP reservation stays valid
+  }
+
+  # import_from only seeds the disk at creation; a change must never re-import and wipe HA.
+  lifecycle {
+    ignore_changes = [disk[0].import_from]
   }
 }
