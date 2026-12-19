@@ -62,9 +62,14 @@ module "halvnais" {
         role      = "worker"
         location  = "pve-hp-01"
         cpu       = 4
-        memory    = 15360
+        memory    = 30720
         disk_size = 150
-        machines  = { wk-0 = { ip = "10.0.0.22" } }
+        machines = {
+          wk-0 = { ip = "10.0.0.22" }
+          # Longhorn scheduling is off on wk-2 until both worker disks move to the NVMe storage:
+          # local-lvm (349 GiB) cannot hold three 150 GiB disks plus Home Assistant.
+          wk-2 = { ip = "10.0.0.25" }
+        }
       }
       bl-worker = {
         role      = "worker"
