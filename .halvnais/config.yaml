@@ -68,6 +68,8 @@ config:
     link: "#e8875a"
     font: '"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace'
   # oauth2-proxy or envoy-oidc: envoy-oidc drops oauth2-proxy. Set oauth2-proxy again to roll back.
+  # external-dns deletes the records it owns when their route goes away (not MX, apex or ddns).
+  publicDnsPolicy: sync
   gatewayAuth: envoy-oidc
   # Envoy Gateway native OIDC (stage 1): {host: namespace of its SecurityPolicy}. Default gatewayAuth stays oauth2-proxy.
   gatewayAuthHosts:
