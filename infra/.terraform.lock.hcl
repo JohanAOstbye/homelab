@@ -121,7 +121,21 @@ provider "registry.opentofu.org/hashicorp/azurerm" {
   version     = "4.63.0"
   constraints = "~> 4.57, 4.63.0"
   hashes = [
+    "h1:21TZ0PWl9fPxGnyToR2Ny5mkqVM2GP/Ri6AQmTl+jWY=",
+    "h1:36iPfDx0FphBcX/MjMzbkjuJW9YwT4J4pm+jBgjEPUY=",
+    "h1:DM1ijF2nhvq5CXDMYu4KmRf9jTCYbZ4GggmYagHqLRM=",
+    "h1:MD0rm/Pc1K24Q5D+JdkfKHMlfmGyDxlsuO+d1/BePHY=",
+    "h1:QvMiB5ty/8CHo8KeDPp67ZMuYgkdB1VABmvHy18346Y=",
     "h1:TlXgwV2tMYvw2JexDynHoqAkaNk6m2EDvpQ8ZX7Uqpc=",
+    "h1:Wmt7FP9qFreJpRyBhk+rVgvh4RaDJKBQucw0SntLrhU=",
+    "h1:b9HxOQNQNslzvbOpxin5ATAyxdsSfHvafFlL0bNhqog=",
+    "h1:chOI7DYGGCjdtAuWkC3aCtUdQTmb4kHimmoqIYDt0vQ=",
+    "h1:ir+/jHDSugXy6R1bLKTZsnc30EZ9URy0Tnop9mcakZE=",
+    "h1:jw3Vg8vjc5hktEpPvYtzQV3ozcAZjUBDUa2BfLeWvC8=",
+    "h1:ms8f+cQrFr3phTjUoaJu4oKnOaxkwyXt7ZJC+1c7Rgw=",
+    "h1:qhYUY0TCSeo1TKvnmhC8UrIpEfHFKWh1bx5IqFhueBQ=",
+    "h1:sfLXKeoOzH21+gROzyuJE8BpYhQpouSI5bGvaXt4hdc=",
+    "h1:yXJqH0H9getsLeRwthSntVC1xjhs2s37HqdhEtWntI8=",
     "zh:02fca4bbd5288bb8ec53341cec6d4f0d3c75bdb79c7c6e283e259531e25efd5a",
     "zh:0aa23633bf8dd27bebb2a59b0791d1066ab9bb613594bc88c56a2ce54df902b1",
     "zh:183a6c2a553676ca84b532c09eb23315c672e3207e9749770846da5bdf7b1bd2",
@@ -181,7 +195,15 @@ provider "registry.opentofu.org/hashicorp/kubernetes" {
   version     = "3.0.1"
   constraints = "3.0.1"
   hashes = [
+    "h1:/JGTG2fUtpoume9invN1eb/H8kbeM/8zAyfpSrM5zBY=",
+    "h1:41qY8vMBCsZLvpJZoiMrofr3UiOm2p1If7UPti/AHPI=",
+    "h1:55y9K1629kyLyx8SsVJTZ1ku8D+q8xAy6GtHcHDVaLQ=",
+    "h1:Q0/Z0HVOwm13vnpKKg9uPVMljNJtmY0cFbx1xO/LJV4=",
+    "h1:Y2NRDFiPd6Kdct9c9H/r9fyLhOQU39hZ6N0G1donGQ0=",
+    "h1:dGKS+LmqvgUIYb/34ZDuHeowY60cmfCt4R5Tcxs1Xyc=",
     "h1:e0dSpTDhKjin6KYIwLWTR+AHVC7wWlU3VfIx27n1bec=",
+    "h1:idu+cVjePQ4hnl7zlOio+h1Gc5tQybs9KgPKWmyRd/A=",
+    "h1:mbamOuVdFkkUwjmF0LlRP2uyStuXeyuL7wPp4BqSYro=",
     "zh:0a6aff192781cfd062efe814d87ec21c84273005a685c818fb3c771ec9fd7051",
     "zh:129f10760e8c727f7b593111e0026aa36aeb28c98f6500c749007aabba402332",
     "zh:4a0995010f32949b1fbe580db15e76c73ba15aa265f73a7e535addd15dfade0d",
@@ -408,7 +430,20 @@ provider "registry.opentofu.org/twingate/twingate" {
   version     = "3.8.0"
   constraints = "~> 3.0"
   hashes = [
+    "h1:0kef7swgsIZr/iWhmjiJczz7XjQzcZWfS5Ph+X4yyzs=",
+    "h1:6tG+rlTNROmTtvMq+IBPWGlvXKIwyVI+wHLe3+B919A=",
+    "h1:C6SWmG+EbWpBXJIqC7nokbNKtNLtlAOd7iXfAICkN4c=",
+    "h1:H+V1lWLYvJ351iQRkHv+yFo8pO6ctuNUMngOgAJqWGk=",
+    "h1:N0CYtuMu313Zuwv1f84iCnPNYo8//qX0rtwAP6A/8wA=",
+    "h1:VI7jvYdKrdj0UkhlC7m/4iWSDAJUXs4oEy3Bo5xJ5dc=",
+    "h1:WVCuh1SaSPJMJ9yyPrGpEN95eFx2XJT2N6E1ROsk2UE=",
     "h1:aLnX8OZx7d6YMgEZqS7cRVBmYyuf6y0rwrRsHSK59lA=",
+    "h1:auslqnkmntt9Xu15YG+OXQlBFOtEN6CHLb01OtfxqGg=",
+    "h1:cUZHOzyeMBArpUxqR9Y45jTETIWhZ1iv6CszxKsbyO4=",
+    "h1:ciFw+wc7z3WwQBKCZ9wnU3YUvYnYkd/bjpPRQkDHVrs=",
+    "h1:mkC6o2puVMMPV1g2z9GxtufKzOG1iBSZW3dDkg4BbsE=",
+    "h1:s011bmqRO3t1/3gmoqICFY6f8TJYd3v9wJD+kS6Oa6k=",
+    "h1:wjIYd9a8KhSivXjjm4jpCUl8knyu/TJHcllp5gqKKRY=",
     "zh:0380adb891bd770957487c5634121ecdc3d44ced2e8dbd590ead373c0663f968",
     "zh:08ead144ecf0da217045de1e0dd66c6d0553d65882b878b56d7e93794c071a67",
     "zh:1582d88cd494581a12cdc251b3e772c099675f0b43c37ba5a2e56b381ba23743",
